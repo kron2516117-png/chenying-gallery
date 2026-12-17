@@ -1,0 +1,24 @@
+陈英组画 · 线上展厅（静态网站）部署说明
+========================================
+
+这是一个纯静态网站，不需要后端、不需要构建，直接把整个文件夹上传到任意静态托管即可。
+
+一、推荐：Cloudflare Pages（免费，无强制角标）
+1. 登录 https://dash.cloudflare.com
+2. 左侧「计算 (Compute)」→「Workers & Pages」→「创建」→ 选「Pages」→「上传资产 (Upload assets)」
+3. 项目名随意，如 chenying-gallery
+4. 把本文件夹里的全部文件（index.html、villa-scene.js、three.min.js、qrcode.js、artworks/、artworks_l55/）一起拖进去
+5. 点「部署站点」，得到 https://xxx.pages.dev 即可访问
+6. 绑定自定义域名：项目 → Custom domains → Set up a custom domain → 填 assembly.chenying.art
+   → 到域名 DNS 服务商（目前是阿里云 hichina）把原来的 CNAME 改成指向 xxx.pages.dev 的 CNAME
+
+二、其他可选托管
+- Netlify：新建站点 → 手动上传本文件夹（免费版底部可能带 Powered by Netlify 角标）
+- Vercel：New Project → 直接拖入文件夹
+- 任何支持静态文件的空间 / 对象存储 + CDN 均可
+
+三、注意
+- 入口文件必须是根目录的 index.html，不要改文件名。
+- artworks/ 和 artworks_l55/ 两个图片目录必须和 index.html 放在同一层，缺了作品图会显示不出来。
+- 入口页已接入访问统计脚本（访问 https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js），离线内网访问不到该脚本不影响网站正常使用。
+- 当前版本：v1216-1600（美术馆白主题；93 件作品、L 型主墙、双跑楼梯、全墙均匀打亮、去掉墙脚地面假阴影贴片；图片已压缩为轻量版）。
